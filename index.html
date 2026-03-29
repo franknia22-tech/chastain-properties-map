@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chastain Park - Walkable Properties Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>body{margin:0}#map{width:100vw;height:100vh}</style>
+</head>
+<body>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var map = L.map('map').setView([33.870, -84.392], 13.5);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap', maxZoom: 19
+}).addTo(map);
+
+// Chastain Park outline
+L.polygon([
+  [33.8795,-84.3950],[33.8800,-84.3895],[33.8785,-84.3845],
+  [33.8755,-84.3825],[33.8705,-84.3835],[33.8690,-84.3880],
+  [33.8715,-84.3945],[33.8755,-84.3965]
+], {color:'#2ecc71',fillColor:'#27ae60',fillOpacity:0.25,weight:2}).addTo(map)
+  .bindPopup('<b style="font-size:14px">⛳ Chastain Park</b><br>268 acres · Golf, amphitheater, trails, pool');
+
+// Walkable radii
+L.circle([33.874,-84.388], {radius:1609,color:'#3498db',fillOpacity:0.04,weight:1.5,dashArray:'8,6'}).addTo(map);
+L.circle([33.874,-84.388], {radius:2414,color:'#9b59b6',fillOpacity:0.02,weight:1,dashArray:'6,6'}).addTo(map);
+L.circle([33.874,-84.388], {radius:3218,color:'#95a5a6',fillOpacity:0.01,weight:1,dashArray:'4,6'}).addTo(map);
+
+// Walkable streets to Chastain (highlight main feeder roads)
+var streets = [
+  // Lake Forrest Dr (south border)
+  [[33.870,-84.398],[33.872,-84.390],[33.875,-84.382],[33.878,-84.375],[33.882,-84.370]],
+  // Powers Ferry Rd (west border)
+  [[33.860,-84.400],[33.868,-84.398],[33.875,-84.395],[33.882,-84.393],[33.890,-84.400]],
+  // W Wieuca Rd (north)
+  [[33.880,-84.398],[33.880,-84.390],[33.879,-84.382],[33.878,-84.375]],
+  // Jett Rd
+  [[33.870,-84.395],[33.872,-84.390],[33.874,-84.385]],
+  // Dudley Ln
+  [[33.876,-84.390],[33.878,-84.386]],
+  // Stella Dr
+  [[33.876,-84.393],[33.878,-84.390]],
+  // Club Dr
+  [[33.874,-84.385],[33.876,-84.382]],
+  // Loridans
+  [[33.862,-84.374],[33.865,-84.378],[33.868,-84.380]],
+  // Old Ivy
+  [[33.856,-84.372],[33.860,-84.376]],
+  // Randall Mill
+  [[33.865,-84.410],[33.868,-84.405],[33.870,-84.398]],
+  // Londonberry
+  [[33.868,-84.405],[33.872,-84.400]],
+  // Mt Paran
+  [[33.862,-84.415],[33.866,-84.410],[33.870,-84.405]],
+  // Riverview
+  [[33.878,-84.418],[33.880,-84.410],[33.882,-84.402]]
+];
+streets.forEach(function(coords) {
+  L.polyline(coords, {color:'#e67e22',weight:2,opacity:0.5,dashArray:'4,4'}).addTo(map);
+});
+
+// All 19 properties
+var props = [
+  {lat:33.8640,lng:-84.3730,addr:'465 Hillside Dr NW',z:'30342',price:'$2,650,000',lot:'2.21 ac',psf:'$28/SF',dist:'0.9 mi',yr:1950,held:'28 yrs (1998)',owner:'Reid Zeising'},
+  {lat:33.8715,lng:-84.3830,addr:'4575 Jett Rd',z:'30327',price:'$2,100,000',lot:'1.10 ac',psf:'$44/SF',dist:'1.2 mi',yr:1982,held:'10 yrs (2016)',owner:'Joseph & Melissa Rutten'},
+  {lat:33.8590,lng:-84.3755,addr:'400 Old Ivy Rd NE',z:'30342',price:'$1,790,000',lot:'0.95 ac',psf:'$43/SF',dist:'1.4 mi',yr:1989,held:'23 yrs (2003)',owner:'Manly Beach LLC'},
+  {lat:33.8625,lng:-84.3705,addr:'805 Loridans Cir NE',z:'30342',price:'$699,000',lot:'1.57 ac',psf:'$10/SF',dist:'1.5 mi',yr:1958,held:'41 yrs (1985)',owner:'Raphael Zagha'},
+  {lat:33.8580,lng:-84.3850,addr:'3594 Tuxedo Ct NW',z:'30305',price:'$5,895,000',lot:'1.19 ac',psf:'$114/SF',dist:'1.6 mi',yr:1990,held:'11 yrs (2015)',owner:'Nicole Mackin'},
+  {lat:33.8685,lng:-84.4020,addr:'374 Londonberry Rd',z:'30327',price:'$1,425,000',lot:'1.23 ac',psf:'$27/SF',dist:'1.7 mi',yr:1960,held:'Long-held',owner:'Mary & Alan Barnes (Clayton, GA)'},
+  {lat:33.8700,lng:-84.3980,addr:'230 N Chambord Dr NW',z:'30327',price:'$3,250,000',lot:'2.65 ac',psf:'$28/SF',dist:'1.9 mi',yr:1990,held:'12 yrs (2014)',owner:'Robyn & Talitha Michalow'},
+  {lat:33.8660,lng:-84.4100,addr:'3460 Paces Valley Rd NW',z:'30327',price:'$2,890,000',lot:'1.66 ac',psf:'$40/SF',dist:'2.2 mi',yr:1989,held:'26 yrs (2000)',owner:'Michael & Frances Flock'},
+  {lat:33.8675,lng:-84.4150,addr:'3700 Randall Mill Rd NW',z:'30327',price:'$8,900,000',lot:'12.50 ac',psf:'$16/SF',dist:'2.3 mi',yr:1967,held:'43 yrs (1983)',owner:'James & Norma Edenfield'},
+  {lat:33.8690,lng:-84.4120,addr:'1235 W Garmon Rd NW',z:'30327',price:'$3,950,000',lot:'2.05 ac',psf:'$44/SF',dist:'2.3 mi',yr:1988,held:'Long-held',owner:'Unknown'},
+  {lat:33.8665,lng:-84.4130,addr:'3959 Randall Mill Rd NW',z:'30327',price:'$835,000',lot:'1.10 ac',psf:'$17/SF',dist:'2.4 mi',yr:1960,held:'17 yrs (2009)',owner:'Cramer Trust (Burbank, CA)'},
+  {lat:33.8920,lng:-84.3970,addr:'5635 Lake Forrest Dr',z:'30342',price:'$1,200,000',lot:'3.16 ac',psf:'$9/SF',dist:'2.4 mi',yr:1940,held:'Long-held',owner:'Unknown'},
+  {lat:33.8710,lng:-84.4050,addr:'5105 Jett Forest Trl NW',z:'30327',price:'$1,325,000',lot:'0.92 ac',psf:'$33/SF',dist:'2.4 mi',yr:1986,held:'Long-held',owner:'Unknown'},
+  {lat:33.8555,lng:-84.3780,addr:'7 W Andrews Dr NW',z:'30305',price:'$2,140,000',lot:'0.82 ac',psf:'$60/SF',dist:'2.4 mi',yr:1912,held:'38 yrs (1988)',owner:'David Andrew; Dianna Davidson'},
+  {lat:33.8640,lng:-84.4170,addr:'1673 Mount Paran Rd NW',z:'30327',price:'$899,000',lot:'0.86 ac',psf:'$24/SF',dist:'2.5 mi',yr:1954,held:'14 yrs (2012)',owner:'Alireza Nematbakhsh'},
+  {lat:33.8800,lng:-84.4200,addr:'5098 Riverview Rd',z:'30327',price:'$895,000',lot:'2.10 ac',psf:'$10/SF',dist:'3.3 mi',yr:1969,held:'26 yrs (2000)',owner:'Eugene Marcil'},
+  {lat:33.8560,lng:-84.3900,addr:'332 Brentwood Dr NE',z:'30305',price:'$1,900,000',lot:'1.40 ac',psf:'$31/SF',dist:'3.5 mi',yr:1935,held:'45 yrs (1981)',owner:'Harris Cecilia'},
+  {lat:33.8580,lng:-84.4200,addr:'3248 Nancy Creek Rd NW',z:'30327',price:'$3,250,000',lot:'3.91 ac',psf:'$19/SF',dist:'3.8 mi',yr:1950,held:'Long-held',owner:'Sarah Gable'},
+  {lat:33.8550,lng:-84.4250,addr:'1727 W Paces Ferry Rd NW',z:'30327',price:'$5,950,000',lot:'5.50 ac',psf:'$25/SF',dist:'3.8 mi',yr:1953,held:'34 yrs (1992)',owner:'Unknown'}
+];
+
+props.forEach(function(p) {
+  var val = parseInt(p.psf.replace(/\$/g,'').replace('/SF',''));
+  var color = val <= 15 ? '#27ae60' : val <= 30 ? '#f39c12' : val <= 50 ? '#e74c3c' : '#8e44ad';
+  
+  // Circle sized by lot
+  var acres = parseFloat(p.lot);
+  var radius = Math.max(30, Math.sqrt(acres) * 50);
+  L.circle([p.lat,p.lng], {radius:radius,color:color,fillColor:color,fillOpacity:0.15,weight:1.5}).addTo(map);
+  
+  // Label marker
+  var icon = L.divIcon({
+    className:'',
+    html:'<div style="background:'+color+';color:#fff;padding:2px 5px;border-radius:3px;font-size:10px;font-weight:700;white-space:nowrap;border:1px solid rgba(0,0,0,0.15);box-shadow:0 1px 3px rgba(0,0,0,0.25);cursor:pointer">'+p.psf+'</div>',
+    iconSize:[50,18],iconAnchor:[25,9]
+  });
+  L.marker([p.lat,p.lng],{icon:icon}).addTo(map)
+    .bindPopup(
+      '<div style="min-width:220px">'+
+      '<b style="font-size:13px">'+p.addr+'</b><br>'+
+      '<span style="color:#888">'+p.z+'</span><br><hr style="margin:4px 0;border-color:#eee">'+
+      '<b style="font-size:15px;color:#2c3e50">'+p.price+'</b> · <b style="color:'+color+'">'+p.psf+' land</b><br>'+
+      '📐 '+p.lot+' · 🏚️ '+p.yr+' · 📍 '+p.dist+' to park<br>'+
+      '⏰ Held: '+p.held+'<br>'+
+      '👤 '+p.owner+
+      '</div>'
+    );
+});
+
+// Legend
+var legend = L.control({position:'bottomright'});
+legend.onAdd = function(){
+  var d = L.DomUtil.create('div');
+  d.style.cssText='background:rgba(255,255,255,0.95);padding:12px 16px;border-radius:8px;font-size:11px;line-height:2;box-shadow:0 2px 8px rgba(0,0,0,0.2)';
+  d.innerHTML='<b style="font-size:12px">🎯 Chastain Park Properties</b><br>'+
+    '<span style="display:inline-block;width:12px;height:12px;background:#27ae60;border-radius:2px;vertical-align:middle"></span> ≤$15/SF land (best value)<br>'+
+    '<span style="display:inline-block;width:12px;height:12px;background:#f39c12;border-radius:2px;vertical-align:middle"></span> $16-30/SF land<br>'+
+    '<span style="display:inline-block;width:12px;height:12px;background:#e74c3c;border-radius:2px;vertical-align:middle"></span> $31-50/SF land<br>'+
+    '<span style="display:inline-block;width:12px;height:12px;background:#8e44ad;border-radius:2px;vertical-align:middle"></span> $50+/SF land<br>'+
+    '<span style="display:inline-block;width:12px;height:2px;border:1px dashed #3498db;vertical-align:middle"></span> 1-mile walkable<br>'+
+    '<span style="display:inline-block;width:12px;height:2px;border:1px dashed #9b59b6;vertical-align:middle"></span> 1.5-mile radius<br>'+
+    '<span style="display:inline-block;width:12px;height:2px;border:1px dashed #95a5a6;vertical-align:middle"></span> 2-mile radius<br>'+
+    '<span style="display:inline-block;width:12px;height:2px;background:#e67e22;vertical-align:middle"></span> Feeder streets<br>'+
+    'Circle size = lot size<br>'+
+    '<b>19 properties · 0.7+ ac · Built ≤1990</b>';
+  return d;
+};
+legend.addTo(map);
+
+// Radius labels
+L.marker([33.8885,-84.3755],{icon:L.divIcon({className:'',html:'<span style="color:#3498db;font-size:10px;font-weight:600">1 mi</span>',iconSize:[30,14]})}).addTo(map);
+L.marker([33.895,-84.370],{icon:L.divIcon({className:'',html:'<span style="color:#9b59b6;font-size:10px;font-weight:600">1.5 mi</span>',iconSize:[35,14]})}).addTo(map);
+L.marker([33.902,-84.365],{icon:L.divIcon({className:'',html:'<span style="color:#95a5a6;font-size:10px;font-weight:600">2 mi</span>',iconSize:[30,14]})}).addTo(map);
+</script>
+</body>
+</html>
